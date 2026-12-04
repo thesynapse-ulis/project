@@ -277,3 +277,71 @@ address a:hover, .footer-base a:hover { text-decoration: underline; color: var(-
   left: 58%;
   animation-delay: -7s;
 }
+
+/* mới thêm*/
+/* Hiện trọn ảnh bìa theo tỷ lệ gốc */
+.hero-figure > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+/* Đưa ô “Ví dụ ghép đôi” xuống dưới ảnh */
+.hero-figure .match-card {
+  position: static;
+  width: fit-content;
+  margin-top: 12px;
+}
+
+.hero {
+  background-image:
+    linear-gradient(rgba(248, 247, 240, 0.8), rgba(248, 247, 240, 0.8)),
+    url("./media/nen-hero.webp");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+body {
+  background: transparent;
+  isolation: isolate;
+}
+
+/* Một lớp ảnh nền cố định sau toàn bộ trang */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(rgba(248, 247, 240, 0.72), rgba(248, 247, 240, 0.72)),
+    url("./media/anhnenmoi.webp");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Để ảnh nền hiện xuyên qua các phần */
+.site-header,
+.hero,
+.language-band,
+.features,
+.survey,
+.registration,
+.site-footer {
+  background: transparent;
+}
+
+/* Giữ chữ sáng ở phần video dễ đọc */
+.demo {
+  background: rgba(28, 49, 37, 0.82);
+}
+.register-copy h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.hero-copy .eyebrow {
+    font-size: clamp(1rem, 1.6vw, 1.25rem)
