@@ -345,3 +345,4 @@ body::before {
 }
 .hero-copy .eyebrow {
     font-size: clamp(1rem, 1.6vw, 1.25rem)
+}
