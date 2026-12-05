@@ -92,3 +92,73 @@ fallingLeaves.forEach((leaf, index) => {
   leaf.style.animationDuration = `${duration}s`;
   leaf.style.animationDelay = `${-Math.random() * duration}s`;
 });
+
+const activitySelect = document.querySelector('.register-form select[name="activity"]');
+const tandemOptions = document.querySelector('#tandem-options');
+
+const startHour = tandemOptions.querySelector('#start-hour');
+const startMinute = tandemOptions.querySelector('#start-minute');
+const endHour = tandemOptions.querySelector('#end-hour');
+const endMinute = tandemOptions.querySelector('#end-minute');
+const period = tandemOptions.querySelector('#meeting-period');
+
+const startTime = tandemOptions.querySelector('[name="meeting_time"]');
+const endTime = tandemOptions.querySelector('[name="meeting_end"]');
+const selects = tandemOptions.querySelectorAll('select');
+
+function fillOptions(select, first, last) {
+  for (let number = first; number <= last; number += 1) {
+    const value = String(number).padStart(2, '0');
+    select.add(new Option(value, value));
+  }
+}
+
+for (const select of tandemOptions.querySelectorAll('[data-hour]')) {
+  fillOptions(select, 1, 12);
+}
+
+for (const select of tandemOptions.querySelectorAll('[data-minute]')) {
+  fillOptions(select, 0, 59);
+}
+
+function to24Hour(hour, minute) {
+  const hours = (Number(hour) % 12) + (period.value === 'pm' ? 12 : 0);
+  return `${String(hours).padStart(2, '0')}:${minute}`;
+}
+
+function updateMeetingRange() {
+  const complete = !period.disabled &&
+    [startHour, startMinute, endHour, endMinute, period]
+      .every(select => select.value !== '');
+
+  startTime.value = complete ? to24Hour(startHour.value, startMinute.value) : '';
+  endTime.value = complete ? to24Hour(endHour.value, endMinute.value) : '';
+
+  endMinute.setCustomValidity(
+    complete && endTime.value <= startTime.value
+      ? 'Giờ kết thúc phải sau giờ bắt đầu.'
+      : ''
+  );
+}
+
+function updateTandemOptions() {
+  const show = ['tandem', 'both'].includes(activitySelect.value);
+  tandemOptions.hidden = !show;
+
+  for (const select of selects) {
+    select.disabled = !show;
+    select.required = show;
+  }
+
+  startTime.disabled = !show;
+  endTime.disabled = !show;
+  updateMeetingRange();
+}
+
+activitySelect.addEventListener('change', updateTandemOptions);
+tandemOptions.addEventListener('change', updateMeetingRange);
+activitySelect.form.addEventListener('reset', () => {
+  setTimeout(updateTandemOptions, 0);
+});
+
+updateTandemOptions();

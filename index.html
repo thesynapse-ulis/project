@@ -63,7 +63,6 @@
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   </svg>
 
-  <a class="skip-link" href="#noi-dung">Tới nội dung chính</a>
   <header class="site-header" id="dau-trang">
     <div class="wrap header-inner">
       <a href="#dau-trang" class="brand" aria-label="ULIS LINGUAMATE-AI · Đầu trang">
@@ -75,7 +74,7 @@
       </button>
       <nav id="main-nav" class="main-nav" aria-label="Điều hướng chính">
         <a href="#gioi-thieu">Giới thiệu về chúng tôi</a>
-        <a href="#loi-ich">Tính năng</a>
+        <a href="#tinh-nang">Tính năng</a>
         <a href="#video">Video</a>
         <a href="#khao-sat">Phản hồi</a>
         <a href="#lien-he">Liên hệ</a>
@@ -84,14 +83,12 @@
     </div>
   </header>
 
-/* đang còn thiếu phần main id = gioi thieu */
-
   <main id="noi-dung">
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> Dự án sinh viên ULIS</p>
-          <h1 id="hero-title">Học ngoại ngữ,<br><em>có bạn đồng hành.</em></h1>
+          <h1 id="hero-title">Học ngoại ngữ<br><em>có bạn đồng hành</em></h1>
           <p class="slogan">Chia sẻ kỹ năng <span>·</span> Kết nối thông minh <span>·</span> Học tập linh hoạt</p>
           <p class="hero-description">ULIS LINGUAMATE-AI kết nối sinh viên học ngoại ngữ chéo và hỗ trợ luyện Nói – Viết bằng AI theo rubric học phần.</p>
           <div class="hero-actions">
@@ -118,11 +115,28 @@
       </div>
     </div>
 
-    <section id="loi-ich" class="section features" aria-labelledby="features-title">
+    <section id="gioi-thieu" class="section" aria-labelledby="about-title">
+    <div class="wrap">
+        <div class="section-intro">
+        <p class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            The Synapse · Nhóm 110
+        </p>
+        <h2 id="about-title">Giới thiệu về chúng tôi</h2>
+        <p>
+            Chúng mình là nhóm sinh viên ULIS thực hiện dự án ULIS LINGUAMATE-AI.
+            Nhóm muốn giúp sinh viên tìm bạn học ngoại ngữ chéo và luyện kỹ năng
+            Nói – Viết với trợ lý AI theo tiêu chí của học phần.
+        </p>
+        </div>
+    </div>
+    </section>
+
+    <section id="tinh-nang" class="section features" aria-labelledby="features-title">
       <div class="wrap">
         <div class="section-intro">
           <p class="eyebrow"><span class="eyebrow-line"></span> Nền tảng đề xuất</p>
-          <h2 id="features-title">Học cùng bạn. <em>Tiến bộ theo mục tiêu.</em></h2>
+          <h2 id="features-title">Học cùng bạn <br> <em>Tiến bộ theo mục tiêu</em></h2>
           <p>Từ lúc tìm bạn luyện tiếng đến khi tự sửa bài, bốn tính năng hỗ trợ bạn học Ngoại ngữ 2 theo nhịp của mình.</p>
         </div>
         <div class="feature-grid">
@@ -144,10 +158,16 @@
             <h3>Đổi giờ hỗ trợ lấy giờ học</h3>
             <p>Mỗi giờ hỗ trợ bạn học dự kiến tương ứng một Time Credit. Việc cấp chứng nhận và ghi nhận điểm rèn luyện cần nhà trường phê duyệt.</p>
           </article>
-          <article class="feature-card">
+          <article class="feature-card library-card">
+            <a class="library-link"
+                href="./hoc-lieu.html"
+                rel="noopener noreferrer"
+                aria-label="Mở thư viện học liệu trong tab mới">
+                ↗
+            </a>
             <div class="feature-icon"><svg class="icon"><use href="#book"/></svg></div>
             <p class="module">Polyglot Library</p>
-            <h3>Tra cứu học liệu theo học phần</h3>
+            <h3>Tra cứu học liệu học phần</h3>
             <p>Tìm đề cương, rubric, bài mẫu và hướng dẫn ôn Ngoại ngữ 2 trong kho học liệu nhóm đề xuất xây dựng cùng cố vấn học tập.</p>
           </article>
         </div>
@@ -196,7 +216,7 @@
       <div class="wrap register-grid">
         <div class="register-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> Đăng ký quan tâm</p>
-          <h2 id="register-title">Hành trình kết nối <em>chỉ mới bắt đầu.</em></h2>
+          <h2 id="register-title">Hành trình kết nối <em>chỉ mới bắt đầu</em></h2>
           <p>Để lại thông tin để Nhóm 110 liên hệ khi có lịch trải nghiệm ghép đôi Tandem và trợ lý AI.</p>
           <div class="register-detail"><span class="feature-icon sand"><svg class="icon"><use href="#calendar"/></svg></span><div><strong>Trải nghiệm dành cho sinh viên ULIS</strong><span>Thời gian và địa điểm sẽ được xác nhận qua email.</span></div></div>
         </div>
@@ -206,8 +226,72 @@
             <label>Email liên hệ <span aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" maxlength="254" placeholder="Ưu tiên email VNU" required></label>
             <label>Ngoại ngữ bạn có thể hỗ trợ <span aria-hidden="true">*</span><select name="offered" required><option value="" selected disabled>Chọn ngoại ngữ</option><option value="anh">Tiếng Anh</option><option value="phap">Tiếng Pháp</option><option value="trung">Tiếng Trung</option><option value="duc">Tiếng Đức</option><option value="nhat">Tiếng Nhật</option><option value="han">Tiếng Hàn</option></select></label>
             <label>Ngoại ngữ bạn muốn học <span aria-hidden="true">*</span><select name="target" required><option value="" selected disabled>Chọn ngoại ngữ</option><option value="anh">Tiếng Anh</option><option value="phap">Tiếng Pháp</option><option value="trung">Tiếng Trung</option><option value="duc">Tiếng Đức</option><option value="nhat">Tiếng Nhật</option><option value="han">Tiếng Hàn</option></select></label>
-            <label class="wide">Hoạt động bạn quan tâm <span aria-hidden="true">*</span><select name="activity" required><option value="" selected disabled>Chọn hoạt động trải nghiệm</option><option value="tandem">Ghép đôi học chéo Tandem</option><option value="ai">Luyện Nói – Viết với AI Rubric Assistant</option><option value="both">Cả hai hoạt động</option></select></label>
+            
+            <label class="wide">
+                Hoạt động bạn quan tâm <span aria-hidden="true">*</span>
+                <select name="activity" required>
+                    <option value="" selected disabled>Chọn hoạt động trải nghiệm</option>
+                    <option value="tandem">Ghép đôi học chéo Tandem</option>
+                    <option value="ai">Luyện Nói – Viết với AI Rubric Assistant</option>
+                    <option value="both">Cả hai hoạt động</option>
+                </select>
+            </label>
+
+           <div id="tandem-options" class="fields wide" hidden>
+                <label class="wide">
+                    Địa điểm mong muốn <span aria-hidden="true">*</span>
+                    <select name="location" disabled>
+                    <option value="" selected disabled>Chọn địa điểm</option>
+                    <option value="homies-c3">Homies C3</option>
+                    <option value="homie-b2">Homie B2</option>
+                    <option value="homies-a2">Homies A2</option>
+                    <option value="canteen-b2">Canteen B2</option>
+                    <option value="google-meet">Google Meet</option>
+                    </select>
+                </label>
+
+                <div class="wide">
+                    <label for="start-hour">
+                    Khung giờ mong muốn <span aria-hidden="true">*</span>
+                    </label>
+
+                    <div class="meeting-range">
+                    <div class="meeting-clock">
+                        <select id="start-hour" aria-label="Giờ bắt đầu" data-hour disabled>
+                        <option value="" selected disabled>--</option>
+                        </select>
+                        <span aria-hidden="true">:</span>
+                        <select id="start-minute" aria-label="Phút bắt đầu" data-minute disabled>
+                        <option value="" selected disabled>--</option>
+                        </select>
+                    </div>
+
+                    <span>đến</span>
+
+                    <div class="meeting-clock">
+                        <select id="end-hour" aria-label="Giờ kết thúc" data-hour disabled>
+                        <option value="" selected disabled>--</option>
+                        </select>
+                        <span aria-hidden="true">:</span>
+                        <select id="end-minute" aria-label="Phút kết thúc" data-minute disabled>
+                        <option value="" selected disabled>--</option>
+                        </select>
+                    </div>
+
+                    <select id="meeting-period" aria-label="AM hoặc PM" disabled>
+                        <option value="" selected disabled>AM/PM</option>
+                        <option value="am">AM</option>
+                        <option value="pm">PM</option>
+                    </select>
+                    </div>
+
+                    <input type="hidden" name="meeting_time" disabled>
+                    <input type="hidden" name="meeting_end" disabled>
+                </div>
+            </div>
+
             <label class="consent wide"><input type="checkbox" name="consent" required><span>Tôi đồng ý để Nhóm 110 sử dụng thông tin trên để liên hệ về đợt thí điểm.</span></label>
+            </label>
           </div>
           <button class="button primary submit" type="submit" disabled>Gửi đăng ký <svg class="icon"><use href="#arrow"/></svg></button>
           <p class="form-status" role="status" aria-live="polite" hidden></p>
