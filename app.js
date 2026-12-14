@@ -14,7 +14,7 @@ function setMenu(open) {
 
 menuToggle.addEventListener('click', () => setMenu(!header.classList.contains('nav-open')));
 nav.addEventListener('click', (event) => {
-  if (event.target.closest('a')) setMenu(false);
+  if (event.target.closest('a, button')) setMenu(false);
 });
 document.addEventListener('click', (event) => {
   if (header.classList.contains('nav-open') && !header.contains(event.target)) setMenu(false);
@@ -53,6 +53,12 @@ window.addEventListener('resize', () => {
   updateCompactHeader();
 });
 updateCompactHeader();
+
+document.querySelector('.back-to-top')?.addEventListener('click', (event) => {
+  event.preventDefault();
+  window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  history.replaceState(null, '', '#dau-trang');
+});
 
 const revealTargets = document.querySelectorAll('#noi-dung > *, .site-footer');
 
@@ -148,30 +154,24 @@ const featureDemoTitle = featureDemoPanel.querySelector('#feature-demo-title');
 const featureDemoClose = featureDemoPanel.querySelector('.feature-demo-close');
 let featureDemoTrigger;
 let isFeatureDemoClosing = false;
-let featureDemoPositionRequest = 0;
 
-function positionFeatureDemoClose(request = featureDemoPositionRequest) {
-  if (featureDemoPanel.hidden || request !== featureDemoPositionRequest) return;
+function positionFeatureDemoAtViewportFifth() {
+  const panelTop = featureDemoPanel.getBoundingClientRect().top;
+  const targetTop = window.innerHeight * .2;
+  const nextScrollTop = Math.max(0, window.scrollY + panelTop - targetTop);
 
-  const panelPosition = featureDemoPanel.getBoundingClientRect().top;
-  const targetPosition = window.innerHeight * .33;
-  const nextScrollPosition = Math.max(0, window.scrollY + panelPosition - targetPosition);
-
-  if (Math.abs(panelPosition - targetPosition) > 2) {
-    window.scrollTo({ top: nextScrollPosition, behavior: 'auto' });
+  if (Math.abs(panelTop - targetTop) > 2) {
+    window.scrollTo({ top: nextScrollTop, behavior: 'auto' });
   }
 }
 
 function scheduleFeatureDemoPosition() {
-  const request = ++featureDemoPositionRequest;
   requestAnimationFrame(() => {
-    requestAnimationFrame(() => positionFeatureDemoClose(request));
+    requestAnimationFrame(positionFeatureDemoAtViewportFifth);
   });
-  return request;
 }
 
 function finishFeatureDemoClose() {
-  featureDemoPositionRequest += 1;
   featureDemoPanel.classList.remove('is-opening', 'is-closing');
   featureGrid.classList.remove('is-previewing');
   featureGrid.querySelector('.feature-item.is-selected')?.classList.remove('is-selected', 'is-opening', 'is-closing');
@@ -179,7 +179,7 @@ function finishFeatureDemoClose() {
   featureDemoPanel.hidden = true;
   featureDemoFrame.removeAttribute('src');
   isFeatureDemoClosing = false;
-  featureDemoTrigger?.focus();
+  featureDemoTrigger?.focus({ preventScroll: true });
 }
 
 function closeFeatureDemo() {
@@ -322,8 +322,9 @@ assistantForm.addEventListener('submit', (event) => {
 
 if ('IntersectionObserver' in window) {
   const floatingChatObserver = new IntersectionObserver(([entry]) => {
-    chatbotWidget.classList.toggle('is-page-assistant-active', entry.isIntersecting || entry.boundingClientRect.top < 0);
-    if (entry.isIntersecting || entry.boundingClientRect.top < 0) setChatbotOpen(false);
+    const isInAssistantArea = entry.isIntersecting || entry.boundingClientRect.top < 0;
+    chatbotWidget.classList.toggle('is-page-assistant-active', isInAssistantArea);
+    if (isInAssistantArea) setChatbotOpen(false);
   }, { threshold: 0 });
   floatingChatObserver.observe(assistantSection);
 }
@@ -343,7 +344,7 @@ function highlightFeatureFromChatbot(feature) {
 
   if (!featureDemoPanel.hidden) {
     closeFeatureDemo();
-    window.setTimeout(scrollToFeature, reduceMotion ? 0 : 380);
+    window.setTimeout(scrollToFeature, reduceMotion ? 0 : 320);
     return;
   }
 
