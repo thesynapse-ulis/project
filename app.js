@@ -204,7 +204,7 @@ featureGrid.querySelectorAll('[data-feature]').forEach((button) => {
       featureDemoPanel.classList.add('is-opening');
       selectedFeatureItem.classList.add('is-opening');
     });
-    featureDemoClose.focus();
+    featureDemoClose.focus({ preventScroll: true });
   });
 });
 
