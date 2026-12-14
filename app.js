@@ -149,6 +149,14 @@ const featureDemoClose = featureDemoPanel.querySelector('.feature-demo-close');
 let featureDemoTrigger;
 let isFeatureDemoClosing = false;
 
+function positionFeatureDemoClose() {
+  const closePosition = featureDemoClose.getBoundingClientRect().top;
+  const targetPosition = window.innerHeight * .33;
+  const nextScrollPosition = Math.max(0, window.scrollY + closePosition - targetPosition);
+
+  window.scrollTo({ top: nextScrollPosition, behavior: 'auto' });
+}
+
 function finishFeatureDemoClose() {
   featureDemoPanel.classList.remove('is-opening', 'is-closing');
   featureGrid.classList.remove('is-previewing');
@@ -203,6 +211,7 @@ featureGrid.querySelectorAll('[data-feature]').forEach((button) => {
     requestAnimationFrame(() => {
       featureDemoPanel.classList.add('is-opening');
       selectedFeatureItem.classList.add('is-opening');
+      requestAnimationFrame(positionFeatureDemoClose);
     });
     featureDemoClose.focus({ preventScroll: true });
   });
