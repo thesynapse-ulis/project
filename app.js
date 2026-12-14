@@ -232,13 +232,6 @@ featureGrid.querySelectorAll('[data-feature]').forEach((button) => {
 });
 
 featureDemoClose.addEventListener('click', closeFeatureDemo);
-featureDemoPanel.addEventListener('animationend', (event) => {
-  if (event.animationName === 'feature-demo-open') scheduleFeatureDemoPosition();
-});
-featureDemoFrame.addEventListener('load', () => {
-  if (featureDemoPanel.hidden) return;
-  scheduleFeatureDemoPosition();
-});
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !featureDemoPanel.hidden) closeFeatureDemo();
 });
