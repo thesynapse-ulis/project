@@ -15,12 +15,37 @@ menuToggle.addEventListener('click', () => setMenu(!header.classList.contains('n
 nav.addEventListener('click', (event) => {
   if (event.target.closest('a')) setMenu(false);
 });
+document.addEventListener('click', (event) => {
+  if (header.classList.contains('nav-open') && !header.contains(event.target)) setMenu(false);
+});
 header.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && header.classList.contains('nav-open')) {
     setMenu(false);
     menuToggle.focus();
   }
 });
+
+let expandedHeaderHeight = header.offsetHeight;
+
+function updateCompactHeader() {
+  const scrollPosition = window.scrollY;
+  const isCompact = header.classList.contains('is-compact');
+  const compact = isCompact
+    ? scrollPosition > expandedHeaderHeight - 40
+    : scrollPosition > expandedHeaderHeight;
+
+  if (compact === isCompact) return;
+
+  header.classList.toggle('is-compact', compact);
+  if (!compact) setMenu(false);
+}
+
+window.addEventListener('scroll', updateCompactHeader, { passive: true });
+window.addEventListener('resize', () => {
+  if (!header.classList.contains('is-compact')) expandedHeaderHeight = header.offsetHeight;
+  updateCompactHeader();
+});
+updateCompactHeader();
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealTargets = document.querySelectorAll('#noi-dung > *, .site-footer');
@@ -110,31 +135,127 @@ video.addEventListener('play', () => { playButton.hidden = true; });
 video.addEventListener('ended', () => { playButton.hidden = false; });
 video.addEventListener('error', () => { playButton.hidden = true; });
 
-const featureDemoModal = document.querySelector('.feature-demo-modal');
-const featureDemoFrame = document.querySelector('.feature-demo-frame');
-const featureDemoClose = document.querySelector('.feature-demo-close');
+const featureGrid = document.querySelector('.feature-grid');
+const featureDemoPanel = featureGrid.querySelector('.feature-demo-panel');
+const featureDemoFrame = featureDemoPanel.querySelector('.feature-demo-frame');
+const featureDemoTitle = featureDemoPanel.querySelector('#feature-demo-title');
+const featureDemoClose = featureDemoPanel.querySelector('.feature-demo-close');
 let featureDemoTrigger;
+let isFeatureDemoClosing = false;
 
-function closeFeatureDemo() {
-  if (!featureDemoModal.open) return;
-  featureDemoModal.close();
+function finishFeatureDemoClose() {
+  featureDemoPanel.classList.remove('is-opening', 'is-closing');
+  featureGrid.classList.remove('is-previewing');
+  featureGrid.querySelector('.feature-item.is-selected')?.classList.remove('is-selected', 'is-opening', 'is-closing');
+  featureGrid.querySelectorAll('[data-feature]').forEach((button) => button.setAttribute('aria-expanded', 'false'));
+  featureDemoPanel.hidden = true;
   featureDemoFrame.removeAttribute('src');
+  isFeatureDemoClosing = false;
   featureDemoTrigger?.focus();
 }
 
-document.querySelectorAll('[data-feature]').forEach((button) => {
+function closeFeatureDemo() {
+  if (featureDemoPanel.hidden || isFeatureDemoClosing) return;
+
+  featureDemoPanel.classList.remove('is-opening');
+  featureGrid.querySelector('.feature-item.is-selected')?.classList.remove('is-opening');
+
+  if (reduceMotion) {
+    finishFeatureDemoClose();
+    return;
+  }
+
+  isFeatureDemoClosing = true;
+  featureDemoPanel.classList.add('is-closing');
+  featureGrid.querySelector('.feature-item.is-selected')?.classList.add('is-closing');
+  window.setTimeout(finishFeatureDemoClose, 320);
+}
+
+featureGrid.querySelectorAll('[data-feature]').forEach((button) => {
+  button.setAttribute('aria-controls', 'feature-demo-panel');
+  button.setAttribute('aria-expanded', 'false');
   button.addEventListener('click', () => {
+    if (isFeatureDemoClosing) return;
+
+    if (!featureDemoPanel.hidden && featureDemoTrigger === button) {
+      closeFeatureDemo();
+      return;
+    }
+
+    featureDemoPanel.classList.remove('is-opening', 'is-closing');
+    featureGrid.querySelector('.feature-item.is-selected')?.classList.remove('is-selected', 'is-opening', 'is-closing');
+    featureGrid.querySelectorAll('[data-feature]').forEach((item) => item.setAttribute('aria-expanded', 'false'));
+
     featureDemoTrigger = button;
+    const selectedFeatureItem = button.closest('.feature-item');
+    selectedFeatureItem.classList.add('is-selected');
+    button.setAttribute('aria-expanded', 'true');
+    featureDemoTitle.textContent = `Dùng thử · ${button.closest('.feature-item').querySelector('.module').textContent}`;
     featureDemoFrame.src = `./section.html?embed=1#${button.dataset.feature}`;
-    featureDemoModal.showModal();
+    featureDemoPanel.hidden = false;
+    featureGrid.classList.add('is-previewing');
+    requestAnimationFrame(() => {
+      featureDemoPanel.classList.add('is-opening');
+      selectedFeatureItem.classList.add('is-opening');
+    });
     featureDemoClose.focus();
   });
 });
 
 featureDemoClose.addEventListener('click', closeFeatureDemo);
-featureDemoModal.addEventListener('cancel', (event) => {
-  event.preventDefault();
-  closeFeatureDemo();
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !featureDemoPanel.hidden) closeFeatureDemo();
+});
+
+const chatbotWidget = document.querySelector('.chatbot-widget');
+const chatbotToggle = chatbotWidget.querySelector('.chatbot-toggle');
+const chatbotClose = chatbotWidget.querySelector('.chatbot-close');
+const chatbotMessages = chatbotWidget.querySelector('.chatbot-messages');
+
+function setChatbotOpen(open) {
+  chatbotWidget.classList.toggle('is-open', open);
+  chatbotToggle.setAttribute('aria-expanded', String(open));
+  chatbotToggle.querySelector('span').textContent = open ? 'Thu gọn trợ lý' : 'Hỏi LINGUAMATE-AI';
+}
+
+function addChatbotMessage(message, type) {
+  const item = document.createElement('p');
+  item.className = `chatbot-message ${type}`;
+  item.textContent = message;
+  chatbotMessages.append(item);
+  chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+function highlightFeatureFromChatbot(feature) {
+  const target = featureGrid.querySelector(`[data-feature="${feature}"]`)?.closest('.feature-item');
+  if (!target) return;
+
+  setChatbotOpen(false);
+
+  const scrollToFeature = () => {
+    target.classList.remove('is-chatbot-highlight');
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    window.setTimeout(() => target.classList.add('is-chatbot-highlight'), reduceMotion ? 0 : 550);
+    window.setTimeout(() => target.classList.remove('is-chatbot-highlight'), reduceMotion ? 0 : 4_350);
+  };
+
+  if (!featureDemoPanel.hidden) {
+    closeFeatureDemo();
+    window.setTimeout(scrollToFeature, reduceMotion ? 0 : 380);
+    return;
+  }
+
+  scrollToFeature();
+}
+
+chatbotToggle.addEventListener('click', () => setChatbotOpen(!chatbotWidget.classList.contains('is-open')));
+chatbotClose.addEventListener('click', () => setChatbotOpen(false));
+chatbotWidget.querySelectorAll('[data-chatbot-answer]').forEach((question) => {
+  question.addEventListener('click', () => {
+    addChatbotMessage(question.textContent, 'user');
+    addChatbotMessage(question.dataset.chatbotAnswer, 'bot');
+    if (question.dataset.featureTarget) highlightFeatureFromChatbot(question.dataset.featureTarget);
+  });
 });
 
 const teamCarousel = document.querySelector('.team-carousel');

@@ -65,13 +65,15 @@
 
   <header class="site-header" id="dau-trang">
     <div class="wrap header-inner">
-      <a href="#dau-trang" class="brand" aria-label="ULIS LINGUAMATE-AI · Đầu trang">
-        <img src="./media/logoo.webp" alt="" width="42" height="42">
-        <span><strong>LINGUAMATE<span class="brand-ai">–AI</span></strong><small>Kết nối thông minh - Học tập linh hoạt</small></span>
-      </a>
       <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Mở điều hướng">
         <svg class="icon"><use href="#menu"/></svg>
       </button>
+      <div class="brand-group">
+        <a href="#dau-trang" class="brand" aria-label="ULIS LINGUAMATE-AI · Đầu trang">
+          <img src="./media/logoo.webp" alt="" width="42" height="42">
+          <span><strong>LINGUAMATE<span class="brand-ai">–AI</span></strong><small>Kết nối thông minh - Học tập linh hoạt</small></span>
+        </a>
+      </div>
       <nav id="main-nav" class="main-nav" aria-label="Điều hướng chính">
         <a href="#du-an">Dự án</a>
         <a href="#tinh-nang">Tính năng</a>
@@ -213,6 +215,13 @@
             <h3>Tra cứu học liệu học phần</h3>
             <p>Tìm đề cương, rubric, bài mẫu và hướng dẫn ôn Ngoại ngữ 2 trong kho học liệu nhóm đề xuất xây dựng cùng cố vấn học tập.</p>
           </article><button class="feature-demo-button" type="button" data-feature="thuvien">Dùng thử <svg class="icon"><use href="#arrow"/></svg></button></div>
+          <section id="feature-demo-panel" class="feature-demo-panel" aria-labelledby="feature-demo-title" hidden>
+            <div class="feature-demo-panel-header">
+              <p id="feature-demo-title">Dùng thử tính năng</p>
+              <button class="feature-demo-close" type="button" aria-label="Đóng phần dùng thử"><svg class="icon"><use href="#close"/></svg> Đóng</button>
+            </div>
+            <iframe class="feature-demo-frame" title="Khu vực dùng thử tính năng"></iframe>
+          </section>
         </div>
       </div>
     </section>
@@ -382,13 +391,34 @@
     </section>
   </main>
 
-  <dialog class="feature-demo-modal" aria-labelledby="feature-demo-title">
-    <div class="feature-demo-modal-header">
-      <p id="feature-demo-title">Dùng thử tính năng</p>
-      <button class="feature-demo-close" type="button" aria-label="Đóng cửa sổ dùng thử"><svg class="icon"><use href="#close"/></svg></button>
-    </div>
-    <iframe class="feature-demo-frame" title="Khu vực dùng thử tính năng"></iframe>
-  </dialog>
+  <aside class="chatbot-widget is-open" aria-label="Trợ lý giải đáp LINGUAMATE-AI">
+    <button class="chatbot-toggle" type="button" aria-expanded="true" aria-controls="chatbot-panel">
+      <svg class="icon"><use href="#chat"/></svg>
+      <span>Hỏi LINGUAMATE-AI</span>
+    </button>
+    <section id="chatbot-panel" class="chatbot-panel" aria-labelledby="chatbot-title">
+      <header class="chatbot-header">
+        <div>
+          <p class="chatbot-kicker">Trợ lý LINGUAMATE-AI</p>
+          <h2 id="chatbot-title">Bạn muốn biết gì?</h2>
+        </div>
+        <button class="chatbot-close" type="button" aria-label="Thu gọn trợ lý"><svg class="icon"><use href="#close"/></svg></button>
+      </header>
+      <div class="chatbot-messages" aria-live="polite">
+        <p class="chatbot-message bot">Chọn một câu hỏi để xem thông tin nhanh.</p>
+      </div>
+      <div class="chatbot-questions" aria-label="Các câu hỏi gợi ý">
+        <button type="button" data-chatbot-answer="Tham gia trải nghiệm hiện không thu phí. Bạn chỉ cần đăng ký quan tâm để nhóm dự án liên hệ khi có lịch thí điểm.">Tham gia có mất phí không?</button>
+        <button type="button" data-chatbot-answer="Việc cấp chứng nhận và ghi nhận điểm rèn luyện là định hướng của dự án; cần nhà trường phê duyệt trước khi áp dụng chính thức.">Chứng chỉ có được công nhận không?</button>
+        <button type="button" data-chatbot-answer="Mỗi giờ bạn hỗ trợ bạn học dự kiến được ghi nhận thành một Time Credit để đổi lấy giờ học được hỗ trợ.">Time Credit là gì?</button>
+        <button type="button" data-chatbot-answer="Góp ý mẫu bám theo các tiêu chí như ngữ pháp, vốn từ, mức độ đáp ứng đề bài và mạch lạc.">AI chấm bài dựa trên tiêu chí nào?</button>
+        <button type="button" data-chatbot-answer="Bài làm và góp ý mẫu là nội dung minh họa. Dữ liệu Time Credit và học liệu đã lưu được lưu riêng trong trình duyệt của bạn.">Bài làm của tôi có được lưu không?</button>
+        <button type="button" data-chatbot-answer="Bạn chọn ngôn ngữ có thể hỗ trợ, ngôn ngữ muốn học và khung giờ rảnh; hệ thống sẽ gợi ý bạn học phù hợp." data-feature-target="tandem">Tandem Match hoạt động như nào?</button>
+        <button type="button" data-chatbot-answer="Bạn gửi bài viết hoặc bản ghi bài nói để xem góp ý mẫu theo từng tiêu chí của rubric học phần." data-feature-target="ai">AI chấm bài như nào?</button>
+        <button type="button" data-chatbot-answer="Bạn có thể tìm đề cương, rubric, bài mẫu và hướng dẫn ôn theo ngôn ngữ, từ khóa hoặc loại học liệu." data-feature-target="thuvien">Tra cứu học phần như nào?</button>
+      </div>
+    </section>
+  </aside>
 
   <footer class="site-footer" id="lien-he">
     <div class="wrap">
