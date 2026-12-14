@@ -148,23 +148,30 @@ const featureDemoTitle = featureDemoPanel.querySelector('#feature-demo-title');
 const featureDemoClose = featureDemoPanel.querySelector('.feature-demo-close');
 let featureDemoTrigger;
 let isFeatureDemoClosing = false;
-let featureDemoPositionTimer;
+let featureDemoPositionRequest = 0;
 
-function positionFeatureDemoClose() {
+function positionFeatureDemoClose(request = featureDemoPositionRequest) {
+  if (featureDemoPanel.hidden || request !== featureDemoPositionRequest) return;
+
   const panelPosition = featureDemoPanel.getBoundingClientRect().top;
   const targetPosition = window.innerHeight * .33;
   const nextScrollPosition = Math.max(0, window.scrollY + panelPosition - targetPosition);
 
-  window.scrollTo({ top: nextScrollPosition, behavior: 'auto' });
+  if (Math.abs(panelPosition - targetPosition) > 2) {
+    window.scrollTo({ top: nextScrollPosition, behavior: 'auto' });
+  }
 }
 
 function scheduleFeatureDemoPosition() {
-  window.clearTimeout(featureDemoPositionTimer);
-  requestAnimationFrame(positionFeatureDemoClose);
-  featureDemoPositionTimer = window.setTimeout(positionFeatureDemoClose, reduceMotion ? 0 : 1_050);
+  const request = ++featureDemoPositionRequest;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => positionFeatureDemoClose(request));
+  });
+  return request;
 }
 
 function finishFeatureDemoClose() {
+  featureDemoPositionRequest += 1;
   featureDemoPanel.classList.remove('is-opening', 'is-closing');
   featureGrid.classList.remove('is-previewing');
   featureGrid.querySelector('.feature-item.is-selected')?.classList.remove('is-selected', 'is-opening', 'is-closing');
@@ -225,6 +232,13 @@ featureGrid.querySelectorAll('[data-feature]').forEach((button) => {
 });
 
 featureDemoClose.addEventListener('click', closeFeatureDemo);
+featureDemoPanel.addEventListener('animationend', (event) => {
+  if (event.animationName === 'feature-demo-open') scheduleFeatureDemoPosition();
+});
+featureDemoFrame.addEventListener('load', () => {
+  if (featureDemoPanel.hidden) return;
+  scheduleFeatureDemoPosition();
+});
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !featureDemoPanel.hidden) closeFeatureDemo();
 });

@@ -158,8 +158,8 @@ h1 em { white-space: nowrap; }
 .feature-item.is-chatbot-highlight { position: relative; z-index: 1; }
 .feature-item.is-chatbot-highlight .feature-card { animation: chatbot-feature-highlight 3.8s cubic-bezier(.22, .8, .24, 1) both; border-color: #c86a3b; box-shadow: 0 0 0 .5rem rgb(217 137 95 / 30%), 0 22px 38px rgb(32 56 43 / 26%); }
 @keyframes chatbot-feature-highlight { 0% { transform: scale(1); } 12% { transform: scale(1.14); } 28%, 60% { transform: scale(1.1); } 74% { transform: scale(1.13); } 100% { transform: scale(1); } }
-@keyframes feature-demo-open { from { opacity: 0; transform: translateY(4rem); } to { opacity: 1; transform: translateY(0); } }
-@keyframes feature-demo-close { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(4rem); } }
+@keyframes feature-demo-open { from { opacity: 0; } to { opacity: 1; } }
+@keyframes feature-demo-close { from { opacity: 1; } to { opacity: 0; } }
 @keyframes feature-card-select { from { opacity: .82; transform: translateX(-.25rem); } to { opacity: 1; transform: translateX(0); } }
 @keyframes feature-card-deselect { from { opacity: 1; transform: translateX(0); } to { opacity: .82; transform: translateX(-.25rem); } }
 .demo { background: rgba(28, 49, 37, 0.82); color: #dfe8dc; }
