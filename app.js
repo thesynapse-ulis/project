@@ -148,13 +148,20 @@ const featureDemoTitle = featureDemoPanel.querySelector('#feature-demo-title');
 const featureDemoClose = featureDemoPanel.querySelector('.feature-demo-close');
 let featureDemoTrigger;
 let isFeatureDemoClosing = false;
+let featureDemoPositionTimer;
 
 function positionFeatureDemoClose() {
-  const closePosition = featureDemoClose.getBoundingClientRect().top;
+  const panelPosition = featureDemoPanel.getBoundingClientRect().top;
   const targetPosition = window.innerHeight * .33;
-  const nextScrollPosition = Math.max(0, window.scrollY + closePosition - targetPosition);
+  const nextScrollPosition = Math.max(0, window.scrollY + panelPosition - targetPosition);
 
   window.scrollTo({ top: nextScrollPosition, behavior: 'auto' });
+}
+
+function scheduleFeatureDemoPosition() {
+  window.clearTimeout(featureDemoPositionTimer);
+  requestAnimationFrame(positionFeatureDemoClose);
+  featureDemoPositionTimer = window.setTimeout(positionFeatureDemoClose, reduceMotion ? 0 : 1_050);
 }
 
 function finishFeatureDemoClose() {
@@ -208,10 +215,10 @@ featureGrid.querySelectorAll('[data-feature]').forEach((button) => {
     featureDemoFrame.src = `./section.html?embed=1#${button.dataset.feature}`;
     featureDemoPanel.hidden = false;
     featureGrid.classList.add('is-previewing');
+    scheduleFeatureDemoPosition();
     requestAnimationFrame(() => {
       featureDemoPanel.classList.add('is-opening');
       selectedFeatureItem.classList.add('is-opening');
-      requestAnimationFrame(positionFeatureDemoClose);
     });
     featureDemoClose.focus({ preventScroll: true });
   });
@@ -226,6 +233,10 @@ const chatbotWidget = document.querySelector('.chatbot-widget');
 const chatbotToggle = chatbotWidget.querySelector('.chatbot-toggle');
 const chatbotClose = chatbotWidget.querySelector('.chatbot-close');
 const chatbotMessages = chatbotWidget.querySelector('.chatbot-messages');
+const assistantSection = document.querySelector('.assistant-section');
+const assistantMessages = assistantSection.querySelector('.assistant-chat-body');
+const assistantForm = assistantSection.querySelector('.assistant-chat-form');
+const assistantInput = assistantForm.querySelector('input');
 let chatbotCloseTimer;
 
 function setChatbotOpen(open) {
@@ -256,6 +267,60 @@ function addChatbotMessage(message, type) {
   chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
 }
 
+function addChatbotExperienceLink(feature) {
+  const link = document.createElement('button');
+  link.className = 'chatbot-experience-link';
+  link.type = 'button';
+  link.textContent = 'Bấm vào đây để trải nghiệm';
+  link.addEventListener('click', () => highlightFeatureFromChatbot(feature));
+  chatbotMessages.append(link);
+  chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+function addAssistantMessage(message, type) {
+  const item = document.createElement('p');
+  item.className = `assistant-bubble ${type}`;
+  item.textContent = message;
+  assistantMessages.append(item);
+  assistantMessages.scrollTop = assistantMessages.scrollHeight;
+}
+
+function addAssistantExperienceLink(feature) {
+  const link = document.createElement('button');
+  link.className = 'assistant-experience-link';
+  link.type = 'button';
+  link.textContent = 'Bấm vào đây để trải nghiệm';
+  link.addEventListener('click', () => highlightFeatureFromChatbot(feature));
+  assistantMessages.append(link);
+  assistantMessages.scrollTop = assistantMessages.scrollHeight;
+}
+
+assistantSection.querySelectorAll('[data-assistant-answer]').forEach((question) => {
+  question.addEventListener('click', () => {
+    addAssistantMessage(question.textContent, 'user');
+    addAssistantMessage(question.dataset.assistantAnswer, 'bot');
+    if (question.dataset.featureTarget) addAssistantExperienceLink(question.dataset.featureTarget);
+  });
+});
+
+assistantForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const question = assistantInput.value.trim();
+  if (!question) return;
+
+  addAssistantMessage(question, 'user');
+  addAssistantMessage('Cảm ơn bạn đã đặt câu hỏi. Nhóm dự án đang hoàn thiện trợ lý theo bộ hướng dẫn; trước mắt bạn có thể chọn các câu hỏi gợi ý để xem thông tin nhanh.', 'bot');
+  assistantInput.value = '';
+});
+
+if ('IntersectionObserver' in window) {
+  const floatingChatObserver = new IntersectionObserver(([entry]) => {
+    chatbotWidget.classList.toggle('is-page-assistant-active', entry.isIntersecting || entry.boundingClientRect.top < 0);
+    if (entry.isIntersecting || entry.boundingClientRect.top < 0) setChatbotOpen(false);
+  }, { threshold: 0 });
+  floatingChatObserver.observe(assistantSection);
+}
+
 function highlightFeatureFromChatbot(feature) {
   const target = featureGrid.querySelector(`[data-feature="${feature}"]`)?.closest('.feature-item');
   if (!target) return;
@@ -284,7 +349,7 @@ chatbotWidget.querySelectorAll('[data-chatbot-answer]').forEach((question) => {
   question.addEventListener('click', () => {
     addChatbotMessage(question.textContent, 'user');
     addChatbotMessage(question.dataset.chatbotAnswer, 'bot');
-    if (question.dataset.featureTarget) highlightFeatureFromChatbot(question.dataset.featureTarget);
+    if (question.dataset.featureTarget) addChatbotExperienceLink(question.dataset.featureTarget);
   });
 });
 

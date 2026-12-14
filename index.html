@@ -300,6 +300,41 @@
       </div>
     </section>
 
+    <section id="tro-ly" class="section assistant-section" aria-labelledby="assistant-title">
+      <div class="wrap">
+        <div class="assistant-chat">
+          <header class="assistant-chat-header">
+            <img src="./media/logoo.webp" alt="" width="52" height="52">
+            <div>
+              <p class="assistant-kicker">Trợ lý LINGUAMATE-AI</p>
+              <h2 id="assistant-title">Hỏi nhanh, học đúng nhịp</h2>
+              <p>Chọn câu hỏi gợi ý hoặc nhập điều bạn muốn tìm hiểu về nền tảng.</p>
+            </div>
+          </header>
+          <div class="assistant-chat-body" aria-live="polite">
+            <p class="assistant-bubble bot">Chào bạn! Mình có thể hướng dẫn nhanh về ghép bạn học, AI góp ý bài, Time Credit và kho học liệu của LINGUAMATE-AI.</p>
+          </div>
+          <form class="assistant-chat-form" aria-label="Gửi câu hỏi cho trợ lý LINGUAMATE-AI">
+            <div class="assistant-suggestions" aria-label="Câu hỏi gợi ý">
+              <button type="button" data-assistant-answer="Tham gia trải nghiệm hiện không thu phí. Bạn chỉ cần đăng ký quan tâm để nhóm dự án liên hệ khi có lịch thí điểm.">Tham gia có mất phí không?</button>
+              <button type="button" data-assistant-answer="Việc cấp chứng nhận và ghi nhận điểm rèn luyện là định hướng của dự án; cần nhà trường phê duyệt trước khi áp dụng chính thức.">Chứng chỉ có được công nhận không?</button>
+              <button type="button" data-assistant-answer="Mỗi giờ bạn hỗ trợ bạn học dự kiến được ghi nhận thành một Time Credit để đổi lấy giờ học được hỗ trợ." data-feature-target="timebank">Time Credit là gì?</button>
+              <button type="button" data-assistant-answer="Góp ý mẫu bám theo các tiêu chí như ngữ pháp, vốn từ, mức độ đáp ứng đề bài và mạch lạc.">AI chấm bài dựa trên tiêu chí nào?</button>
+              <button type="button" data-assistant-answer="Bài làm và góp ý mẫu là nội dung minh họa. Dữ liệu Time Credit và học liệu đã lưu được lưu riêng trong trình duyệt của bạn.">Bài làm của tôi có được lưu không?</button>
+              <button type="button" data-assistant-answer="Bạn chọn ngôn ngữ có thể hỗ trợ, ngôn ngữ muốn học và khung giờ rảnh; hệ thống sẽ gợi ý bạn học phù hợp." data-feature-target="tandem">Tandem Match hoạt động như nào?</button>
+              <button type="button" data-assistant-answer="Bạn gửi bài viết hoặc bản ghi bài nói để xem góp ý mẫu theo từng tiêu chí của rubric học phần." data-feature-target="ai">AI chấm bài như nào?</button>
+              <button type="button" data-assistant-answer="Bạn có thể tìm đề cương, rubric, bài mẫu và hướng dẫn ôn theo ngôn ngữ, từ khóa hoặc loại học liệu." data-feature-target="thuvien">Tra cứu học phần như nào?</button>
+            </div>
+            <div class="assistant-input-row">
+              <label class="visually-hidden" for="assistant-question">Câu hỏi cho trợ lý</label>
+              <input id="assistant-question" name="question" type="text" maxlength="220" placeholder="Nhập câu hỏi của bạn…">
+              <button class="button primary" type="submit">Gửi <svg class="icon"><use href="#arrow"/></svg></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <section id="dang-ky" class="section registration" aria-labelledby="register-title">
       <div class="wrap register-grid">
         <div class="register-copy">
@@ -410,7 +445,7 @@
       <div class="chatbot-questions" aria-label="Các câu hỏi gợi ý">
         <button type="button" data-chatbot-answer="Tham gia trải nghiệm hiện không thu phí. Bạn chỉ cần đăng ký quan tâm để nhóm dự án liên hệ khi có lịch thí điểm.">Tham gia có mất phí không?</button>
         <button type="button" data-chatbot-answer="Việc cấp chứng nhận và ghi nhận điểm rèn luyện là định hướng của dự án; cần nhà trường phê duyệt trước khi áp dụng chính thức.">Chứng chỉ có được công nhận không?</button>
-        <button type="button" data-chatbot-answer="Mỗi giờ bạn hỗ trợ bạn học dự kiến được ghi nhận thành một Time Credit để đổi lấy giờ học được hỗ trợ.">Time Credit là gì?</button>
+        <button type="button" data-chatbot-answer="Mỗi giờ bạn hỗ trợ bạn học dự kiến được ghi nhận thành một Time Credit để đổi lấy giờ học được hỗ trợ." data-feature-target="timebank">Time Credit là gì?</button>
         <button type="button" data-chatbot-answer="Góp ý mẫu bám theo các tiêu chí như ngữ pháp, vốn từ, mức độ đáp ứng đề bài và mạch lạc.">AI chấm bài dựa trên tiêu chí nào?</button>
         <button type="button" data-chatbot-answer="Bài làm và góp ý mẫu là nội dung minh họa. Dữ liệu Time Credit và học liệu đã lưu được lưu riêng trong trình duyệt của bạn.">Bài làm của tôi có được lưu không?</button>
         <button type="button" data-chatbot-answer="Bạn chọn ngôn ngữ có thể hỗ trợ, ngôn ngữ muốn học và khung giờ rảnh; hệ thống sẽ gợi ý bạn học phù hợp." data-feature-target="tandem">Tandem Match hoạt động như nào?</button>
