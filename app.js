@@ -3,6 +3,7 @@ const menuToggle = document.querySelector('.menu-toggle');
 header.classList.add('menu-ready');
 const menuIcon = menuToggle.querySelector('use');
 const nav = document.querySelector('#main-nav');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function setMenu(open) {
   header.classList.toggle('nav-open', open);
@@ -26,6 +27,7 @@ header.addEventListener('keydown', (event) => {
 });
 
 let expandedHeaderHeight = header.offsetHeight;
+let headerTransitionTimer;
 
 function updateCompactHeader() {
   const scrollPosition = window.scrollY;
@@ -36,8 +38,13 @@ function updateCompactHeader() {
 
   if (compact === isCompact) return;
 
+  window.clearTimeout(headerTransitionTimer);
+  header.classList.add('is-nav-transitioning');
+  setMenu(false);
   header.classList.toggle('is-compact', compact);
-  if (!compact) setMenu(false);
+  headerTransitionTimer = window.setTimeout(() => {
+    header.classList.remove('is-nav-transitioning');
+  }, reduceMotion ? 0 : 380);
 }
 
 window.addEventListener('scroll', updateCompactHeader, { passive: true });
@@ -47,7 +54,6 @@ window.addEventListener('resize', () => {
 });
 updateCompactHeader();
 
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealTargets = document.querySelectorAll('#noi-dung > *, .site-footer');
 
 const feedbackTrack = document.querySelector('.feedback-grid');
@@ -211,11 +217,26 @@ const chatbotWidget = document.querySelector('.chatbot-widget');
 const chatbotToggle = chatbotWidget.querySelector('.chatbot-toggle');
 const chatbotClose = chatbotWidget.querySelector('.chatbot-close');
 const chatbotMessages = chatbotWidget.querySelector('.chatbot-messages');
+let chatbotCloseTimer;
 
 function setChatbotOpen(open) {
-  chatbotWidget.classList.toggle('is-open', open);
+  window.clearTimeout(chatbotCloseTimer);
   chatbotToggle.setAttribute('aria-expanded', String(open));
   chatbotToggle.querySelector('span').textContent = open ? 'Thu gọn trợ lý' : 'Hỏi LINGUAMATE-AI';
+
+  if (open) {
+    chatbotWidget.classList.remove('is-closing');
+    chatbotWidget.classList.add('is-open');
+    return;
+  }
+
+  chatbotWidget.classList.remove('is-open');
+  if (reduceMotion) return;
+
+  chatbotWidget.classList.add('is-closing');
+  chatbotCloseTimer = window.setTimeout(() => {
+    chatbotWidget.classList.remove('is-closing');
+  }, 260);
 }
 
 function addChatbotMessage(message, type) {

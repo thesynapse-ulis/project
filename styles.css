@@ -42,6 +42,7 @@ section, footer { scroll-margin-top: 8.5rem; }
 .brand-ai { color: #15231c; }
 .brand small { display: block; max-height: 2rem; margin-top: .25rem; overflow: hidden; color: #15231c; letter-spacing: .035em; font-size: .88rem; font-weight: 700; opacity: 1; transition: max-height 220ms ease, margin-top 220ms ease, opacity 160ms ease; }
 .main-nav { display: flex; align-items: center; gap: clamp(1.55rem, 3vw, 3rem); }
+.site-header.is-nav-transitioning .main-nav { display: none !important; }
 .main-nav a { text-decoration: none; color: #f5f8ed; font-size: 1rem; font-weight: 600; white-space: nowrap; }
 .main-nav a:not(.button):hover { color: #cbd9ac; }
 .menu-toggle { display: none; }
@@ -232,16 +233,21 @@ address a { text-decoration: none; margin-top: .28rem; overflow-wrap: anywhere; 
 address a:hover, .footer-base a:hover { text-decoration: underline; color: var(--orange); }
 .footer-base { display: flex; justify-content: space-between; gap: 1rem; padding-top: .88rem; border-top: 1px solid var(--line); font-size: .74rem; }
 .footer-base a { text-decoration: none; }
-.chatbot-widget { position: fixed; right: clamp(1rem, 2vw, 1.8rem); bottom: clamp(1rem, 2vw, 1.8rem); z-index: 20; display: flex; flex-direction: column; align-items: flex-end; width: min(28rem, calc(100vw - 2rem)); }
+.chatbot-widget { position: fixed; right: clamp(1rem, 2vw, 1.8rem); bottom: clamp(1rem, 2vw, 1.8rem); left: auto; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; width: min(28rem, calc(100vw - 2rem)); margin: 0; }
 .chatbot-toggle { display: inline-flex; align-items: center; gap: .62rem; min-height: 3.55rem; margin: 0 0 .65rem; padding: .78rem 1.2rem; border: 1px solid #789079; border-radius: 999px; background: var(--deep); color: #fffdf4; box-shadow: 0 10px 28px rgb(22 44 32 / 28%); font-size: .86rem; font-weight: 700; }
 .chatbot-toggle .icon { width: 1.45rem; height: 1.45rem; }
-.chatbot-panel { align-self: stretch; overflow: hidden; min-height: 24rem; border: 1px solid #9bad9b; border-radius: 1rem; background: #fdfcf6; box-shadow: 0 18px 42px rgb(22 44 32 / 26%); }
-.chatbot-widget:not(.is-open) .chatbot-panel { display: none; }
-.chatbot-widget.is-open .chatbot-toggle { margin-bottom: .65rem; }
+.chatbot-panel { align-self: stretch; overflow: hidden; min-height: 24rem; border: 1px solid #9bad9b; border-radius: 1rem; background: #fdfcf6; box-shadow: 0 18px 42px rgb(22 44 32 / 26%); transform-origin: right bottom; }
+.chatbot-widget:not(.is-open):not(.is-closing) .chatbot-panel { display: none; }
+.chatbot-widget:is(.is-open, .is-closing) .chatbot-toggle { display: none; }
+.chatbot-widget.is-open .chatbot-panel { animation: chatbot-bubble-open 360ms cubic-bezier(.2, .9, .24, 1) both; }
+.chatbot-widget.is-closing .chatbot-panel { animation: chatbot-bubble-close 260ms cubic-bezier(.4, 0, .8, .2) both; }
+@keyframes chatbot-bubble-open { from { opacity: 0; transform: translateY(1.2rem) scale(.72); } 68% { opacity: 1; transform: translateY(-.12rem) scale(1.025); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes chatbot-bubble-close { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(1rem) scale(.72); } }
 .chatbot-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: .95rem 1rem .82rem; background: var(--deep); color: #fffdf4; }
+.chatbot-header > div { min-width: 0; }
 .chatbot-kicker { color: #cbd9ac; font-size: .65rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .chatbot-header h2 { margin-top: .12rem; color: #fffdf4; font-size: 1.05rem; white-space: normal; }
-.chatbot-close { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid #789079; border-radius: .45rem; color: #fffdf4; background: transparent; }
+.chatbot-close { flex: 0 0 2rem; display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid #789079; border-radius: .45rem; color: #fffdf4; background: transparent; }
 .chatbot-close .icon { width: 1rem; height: 1rem; }
 .chatbot-messages { display: grid; gap: .55rem; min-height: 12rem; max-height: 15rem; overflow-y: auto; padding: .9rem 1rem .5rem; }
 .chatbot-message { justify-self: start; width: fit-content; max-width: 94%; padding: .58rem .72rem; border-radius: .7rem; font-size: .76rem; line-height: 1.5; }
