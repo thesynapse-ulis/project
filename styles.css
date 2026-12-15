@@ -47,7 +47,7 @@ section, footer { scroll-margin-top: 8.5rem; }
 .main-nav :is(a, button) { border: 0; background: transparent; padding: 0; color: #f5f8ed; font: inherit; font-size: 1.15rem; font-weight: 600; line-height: normal; text-decoration: none; white-space: nowrap; text-transform: uppercase; }
 .main-nav :is(a, button):not(.button):hover { color: #cbd9ac; }
 .menu-toggle { display: none; }
-.site-header.is-compact { pointer-events: none; background: transparent; border-bottom-color: transparent; box-shadow: none; }
+.site-header.is-compact { overflow: visible; pointer-events: none; background: transparent; border-bottom-color: transparent; box-shadow: none; }
 .site-header.is-compact :is(.menu-toggle, .brand, .main-nav) { pointer-events: auto; }
 .site-header.is-compact .header-inner { position: relative; justify-content: flex-start; gap: .35rem; min-height: 4.9rem; margin-left: calc((100vw - 100%) / -2 + 4mm); }
 .site-header.is-compact .brand { flex: 0 0 auto; width: auto; gap: .35rem; height: 3.55rem; padding: .25rem .2rem .25rem .25rem; border-radius: .7rem; }
