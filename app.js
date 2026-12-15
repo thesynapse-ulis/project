@@ -54,6 +54,25 @@ window.addEventListener('resize', () => {
 });
 updateCompactHeader();
 
+const mapLayers = document.querySelectorAll('[data-map-layer]');
+if (mapLayers.length) {
+  document.querySelectorAll('[data-map-view]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const selectedView = button.dataset.mapView;
+
+      mapLayers.forEach((layer) => {
+        layer.classList.toggle('is-active', layer.dataset.mapLayer === selectedView);
+      });
+
+      document.querySelectorAll('[data-map-view]').forEach((item) => {
+        const active = item === button;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+    });
+  });
+}
+
 const aboutStage = document.querySelector('.about-stage');
 if (aboutStage && 'ResizeObserver' in window) {
   const aboutBaseWidth = 960;
