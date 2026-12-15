@@ -54,6 +54,19 @@ window.addEventListener('resize', () => {
 });
 updateCompactHeader();
 
+const aboutStage = document.querySelector('.about-stage');
+if (aboutStage && 'ResizeObserver' in window) {
+  const aboutBaseWidth = 960;
+  const aboutBaseHeight = 467;
+  const updateAboutScale = ([entry]) => {
+    const scale = Math.min(1.7, entry.contentRect.width / aboutBaseWidth);
+    aboutStage.style.setProperty('--about-scale', String(scale));
+    aboutStage.style.setProperty('--about-stage-height', `${aboutBaseHeight * scale}px`);
+  };
+
+  new ResizeObserver(updateAboutScale).observe(aboutStage);
+}
+
 document.querySelector('.back-to-top')?.addEventListener('click', (event) => {
   event.preventDefault();
   window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
