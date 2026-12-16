@@ -356,7 +356,8 @@ address a:hover, .footer-base a:hover { text-decoration: underline; color: var(-
 .footer-base { display: flex; justify-content: space-between; gap: 1rem; padding-top: .88rem; border-top: 1px solid var(--line); font-size: .74rem; }
 .footer-base a { text-decoration: none; }
 .footer-base .back-to-top { font-size: .86rem; font-weight: 800; }
-.chatbot-widget { position: fixed; right: clamp(1rem, 2vw, 1.8rem); bottom: clamp(1rem, 2vw, 1.8rem); left: auto; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; width: min(28rem, calc(100vw - 2rem)); margin: 0; }
+.chatbot-widget { position: fixed; right: clamp(1rem, 2vw, 1.8rem); bottom: clamp(1rem, 2vw, 1.8rem); left: auto; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; width: min(28rem, calc(100vw - 2rem)); margin: 0; pointer-events: none; }
+.chatbot-widget :is(.chatbot-toggle, .chatbot-panel) { pointer-events: auto; }
 .chatbot-widget.is-page-assistant-active { display: none; }
 .chatbot-toggle { display: inline-flex; align-items: center; gap: .62rem; min-height: 3.55rem; margin: 0 0 .65rem; padding: .78rem 1.2rem; border: 1px solid #789079; border-radius: 999px; background: var(--deep); color: #fffdf4; box-shadow: 0 10px 28px rgb(22 44 32 / 28%); font-size: .86rem; font-weight: 700; }
 .chatbot-toggle .icon { width: 1.45rem; height: 1.45rem; }

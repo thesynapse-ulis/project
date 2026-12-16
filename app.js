@@ -352,14 +352,6 @@ assistantForm.addEventListener('submit', (event) => {
   assistantInput.value = '';
 });
 
-if ('IntersectionObserver' in window) {
-  const floatingChatObserver = new IntersectionObserver(([entry]) => {
-    const isInAssistantArea = entry.isIntersecting || entry.boundingClientRect.top < 0;
-    chatbotWidget.classList.toggle('is-page-assistant-active', isInAssistantArea);
-    if (isInAssistantArea) setChatbotOpen(false);
-  }, { threshold: 0 });
-  floatingChatObserver.observe(assistantSection);
-}
 
 function highlightFeatureFromChatbot(feature) {
   const target = featureGrid.querySelector(`[data-feature="${feature}"]`)?.closest('.feature-item');
@@ -392,6 +384,15 @@ chatbotWidget.querySelectorAll('[data-chatbot-answer]').forEach((question) => {
     if (question.dataset.featureTarget) addChatbotExperienceLink(question.dataset.featureTarget);
   });
 });
+
+if ('IntersectionObserver' in window) {
+  const floatingChatObserver = new IntersectionObserver(([entry]) => {
+    const isInAssistantArea = entry.isIntersecting || entry.boundingClientRect.top < 0;
+    chatbotWidget.classList.toggle('is-page-assistant-active', isInAssistantArea);
+    if (isInAssistantArea) setChatbotOpen(false);
+  }, { threshold: 0 });
+  floatingChatObserver.observe(assistantSection);
+}
 
 const teamCarousel = document.querySelector('.team-carousel');
 if (teamCarousel) {
